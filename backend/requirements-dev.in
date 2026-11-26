@@ -1,0 +1,6 @@
+-r requirements.in
+pytest
+httpx2
+ruff
+bandit
+pip-audit

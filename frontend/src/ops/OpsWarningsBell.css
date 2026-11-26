@@ -1,0 +1,52 @@
+.ops-bell {
+  position: relative;
+}
+
+/* Insignia numérica sobre la campana: el número va en texto, no solo en color */
+.ops-bell-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 2px solid var(--bg);
+  border-radius: var(--radius-pill);
+  background: var(--danger);
+  color: var(--danger-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Texto en --text sobre --surface-raised (AA en los dos temas); el color de aviso solo marca el
+   borde, así no depende de que el ámbar cumpla contraste como texto. */
+.ops-bell-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(380px, 80vw);
+  padding: var(--space-4);
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--pause);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.ops-bell-title {
+  font-size: var(--font-size);
+}
+
+.ops-bell-list {
+  margin: 0;
+  padding-left: var(--space-4);
+}

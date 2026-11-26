@@ -1,0 +1,165 @@
+/* Tareas cerradas y etiqueta de resultado. Colores solo de los tokens (con respaldo). */
+
+.closed-outcome {
+  white-space: nowrap;
+}
+
+.closed-outcome--delivered {
+  color: var(--status-delivered, var(--success, #56d364));
+  background: var(--success-soft, transparent);
+}
+
+.closed-outcome--cancelled {
+  color: var(--status-cancelled, var(--text-muted, #9aa4af));
+  background: transparent;
+}
+
+.closed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.closed:focus {
+  outline: none;
+}
+
+.closed-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  gap: var(--space-3, 12px);
+  padding: var(--space-4, 16px);
+  border: 1px solid var(--border, #2d343c);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface, #171c22);
+  box-shadow: var(--shadow-card, none);
+}
+
+.closed-field--search {
+  grid-column: span 2;
+}
+
+.closed-clear {
+  justify-self: start;
+}
+
+.closed-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--border, #2d343c);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface, #171c22);
+  transition: opacity 0.15s ease;
+}
+
+.closed-table-wrap.is-refreshing {
+  opacity: 0.55;
+}
+
+.closed-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.closed-table th,
+.closed-table td {
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-bottom: 1px solid var(--border, #2d343c);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.closed-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface, #171c22);
+  color: var(--text-muted, #9aa4af);
+  font-size: var(--font-size-sm, 12px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.closed-row {
+  cursor: pointer;
+}
+
+.closed-row:hover {
+  background: var(--accent-soft, var(--grid, rgb(148 163 184 / 0.12)));
+}
+
+.closed-row:focus-visible {
+  outline: 2px solid var(--focus, #79c0ff);
+  outline-offset: -2px;
+}
+
+.closed-row.is-selected {
+  background: var(--accent-soft, var(--grid, rgb(148 163 184 / 0.12)));
+  box-shadow: inset 3px 0 0 var(--accent-text, #7ea3ff);
+}
+
+/* El flex va en un <span> dentro de la celda: un <td> con display:flex deja de ser celda. */
+.closed-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  font-weight: 600;
+}
+
+.closed-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.closed-fix {
+  color: var(--text-muted, #a0aed2);
+}
+
+.closed-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+  color: var(--text-muted, #9aa4af);
+}
+
+.closed-pager p {
+  margin: 0;
+}
+
+.closed-pager-buttons {
+  display: flex;
+  gap: var(--space-2, 8px);
+}
+
+.closed-error,
+.closed-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3, 12px);
+  padding: var(--space-5, 24px);
+  border: 1px dashed var(--border-strong, #6b7785);
+  border-radius: var(--radius-lg, 16px);
+}
+
+.closed-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closed-table-wrap {
+    transition: none;
+  }
+}

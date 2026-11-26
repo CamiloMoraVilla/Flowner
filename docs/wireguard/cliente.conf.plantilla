@@ -1,0 +1,19 @@
+# Plantilla del túnel WireGuard de un CLIENTE (el PC de cada desarrollador).
+# Reemplaza los marcadores <...>. Una configuración por persona, con su propia clave y su propia
+# IP de la VPN (10.8.0.2, 10.8.0.3...). No la guardes con claves reales dentro del proyecto.
+
+[Interface]
+# Clave privada de ESTE cliente (se genera en su PC; ver README.md).
+PrivateKey = <CLAVE_PRIVADA_DEL_CLIENTE>
+Address = 10.8.0.2/32
+
+[Peer]
+# Servidor de Flowner.
+PublicKey = <CLAVE_PUBLICA_DEL_SERVIDOR>
+# PresharedKey = <CLAVE_COMPARTIDA_1>
+# Dirección por la que este PC alcanza el servidor: IP o nombre y el puerto UDP de WireGuard.
+Endpoint = <IP_O_NOMBRE_DEL_SERVIDOR>:51820
+# Solo se enruta hacia la VPN lo que va al servidor (10.8.0.1): el resto del tráfico del PC
+# sigue por su conexión normal.
+AllowedIPs = 10.8.0.1/32
+PersistentKeepalive = 25

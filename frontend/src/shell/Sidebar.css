@@ -1,0 +1,198 @@
+.sidebar {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: var(--sidebar-width);
+  padding: var(--space-4) var(--space-3);
+  overflow: hidden auto;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  transition: width 160ms ease;
+}
+
+.sidebar[data-collapsed='true'] {
+  width: var(--sidebar-width-collapsed);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: calc(var(--topbar-height) - var(--space-4));
+  padding: 0 var(--space-2);
+}
+
+.sidebar-brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sidebar-section-title {
+  margin: 0 0 var(--space-2);
+  padding: 0 var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-link,
+.sidebar-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.sidebar-link svg,
+.sidebar-toggle svg {
+  flex: none;
+}
+
+.sidebar-link:hover,
+.sidebar-toggle:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.sidebar-link[aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.sidebar-link[aria-current='page'] svg {
+  color: var(--accent-text);
+}
+
+.sidebar-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.sidebar-user-text {
+  min-width: 0;
+}
+
+.sidebar-user-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-user-role {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Plegada: solo iconos. Los rótulos siguen en el árbol de accesibilidad (se ocultan solo a la vista). */
+.sidebar[data-collapsed='true'] .sidebar-brand-name,
+.sidebar[data-collapsed='true'] .sidebar-label,
+.sidebar[data-collapsed='true'] .sidebar-section-title,
+.sidebar[data-collapsed='true'] .sidebar-user-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sidebar[data-collapsed='true'] .sidebar-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar[data-collapsed='true'] .sidebar-link,
+.sidebar[data-collapsed='true'] .sidebar-toggle {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar[data-collapsed='true'] .sidebar-section + .sidebar-section {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.sidebar[data-collapsed='true'] .sidebar-count {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0 4px;
+  border: 2px solid var(--bg-sidebar);
+  font-size: 12px;
+}
+
+.sidebar[data-collapsed='true'] .sidebar-user {
+  justify-content: center;
+  padding: var(--space-2) 0;
+}

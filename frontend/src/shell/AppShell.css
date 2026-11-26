@@ -1,0 +1,70 @@
+/* Carcasa: barra lateral a la izquierda y, a su lado, la barra superior sobre el contenido. */
+
+/* Ancho del panel de detalle (tasks/TaskDetailPanel.css) y del hueco que le deja el aviso
+   «Tareas por vencer» (shell/DueSoonToast.css): se define aquí, una sola vez. */
+:root {
+  --task-panel-width: 340px;
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --task-panel-width: 420px;
+  }
+}
+
+.app-shell {
+  --shell-header-height: var(--topbar-height);
+  display: flex;
+  height: 100%;
+  background: var(--bg);
+}
+
+.shell-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shell-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.shell-main {
+  /* Ancla los elementos ocultos con position:absolute (tablas de las gráficas) para que no
+     ensanchen la página ni provoquen desplazamiento. */
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+/* El panel de detalle (tasks/TaskDetailPanel.css) es la segunda columna de .shell-body: empuja el
+   contenido en vez de taparlo, así el selector de semanas y la barra del Gantt siguen a la vista. */
+
+.shell-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+}
+
+/* Círculo con iniciales (barra superior y tarjeta de la persona) */
+.shell-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

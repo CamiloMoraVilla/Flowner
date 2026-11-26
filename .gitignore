@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+
+# Secretos y datos locales
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+backups/
+tools/
+certs/
+logs/
+*.pem
+*.key
+*.crt
+*.dump
+*.dpapi
+*.pw
+docs/wireguard/*.conf
+
+# Sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

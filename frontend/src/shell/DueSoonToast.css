@@ -1,0 +1,177 @@
+/* Aviso «Tareas por vencer». Vidrio sobre la vista (esquina inferior derecha, por encima del
+   contenido y del panel de detalle, por debajo de los diálogos: .backdrop usa z-index 40).
+   Todo color sale de los tokens. El texto va siempre en --text; el atraso se marca además con
+   texto («Atrasada 2 días hábiles»), borde y rayado, nunca solo con el color. Contraste en
+   `shell/DueSoonToast.test.tsx` (lee estas variables). */
+
+.due-soon-live {
+  /* Región en vivo siempre presente: sin contenido no ocupa ni tapa nada. */
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: min(380px, calc(100vw - 2 * var(--space-5)));
+  pointer-events: none;
+}
+
+.due-soon {
+  /* Opacidades (también las lee la prueba de contraste). */
+  --due-soon-glass: 84%;
+  --due-soon-tag-tint: 16%;
+  --due-soon-hatch: 22%;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  /* Sin backdrop-filter el fondo es opaco: lo que haya detrás no debe estorbar al texto. */
+  background: var(--surface-raised);
+  box-shadow: var(--shadow), var(--shadow-glass-inset);
+  color: var(--text);
+  pointer-events: auto;
+  animation: due-soon-in 0.22s ease-out;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .due-soon {
+    border-color: color-mix(in srgb, var(--accent-text) 45%, transparent);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--surface-raised) var(--due-soon-glass), transparent),
+      color-mix(in srgb, var(--surface) var(--due-soon-glass), transparent)
+    );
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+}
+
+/* Con un panel de detalle abierto el aviso se corre a su izquierda en vez de taparlo y no ocupa
+   más del 60 % del área libre (ventana menos barra lateral y panel): a 1024 px son unos 260 px. */
+.due-soon-live:has(.due-soon--beside-panel) {
+  right: calc(var(--task-panel-width) + var(--space-5));
+  width: min(380px, calc((100vw - var(--sidebar-width) - var(--task-panel-width)) * 0.6));
+}
+
+@keyframes due-soon-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.due-soon-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.due-soon-title {
+  margin: 0;
+  font-size: var(--font-size);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.due-soon-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.due-soon-close:hover {
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.due-soon-close:focus-visible,
+.due-soon-gantt:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.due-soon-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.due-soon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--space-3);
+}
+
+.due-soon-task {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.due-soon-meta {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.due-soon-tag {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--warning) var(--due-soon-tag-tint), transparent);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Atrasada: rojo con rayado (el texto dice «Atrasada…»). */
+.due-soon-tag--overdue {
+  border-color: var(--overdue);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--overdue) var(--due-soon-hatch), transparent) 0 4px,
+      transparent 4px 8px
+    ),
+    color-mix(in srgb, var(--overdue) var(--due-soon-tag-tint), transparent);
+}
+
+.due-soon-more {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.due-soon-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .due-soon {
+    animation: none;
+  }
+}

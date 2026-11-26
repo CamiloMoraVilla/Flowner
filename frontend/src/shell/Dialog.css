@@ -1,0 +1,37 @@
+.shell-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.shell-dialog:focus {
+  outline: none;
+}
+
+.shell-dialog-wide {
+  width: min(720px, 100%);
+}
+
+.shell-dialog-title {
+  font-size: 18px;
+}
+
+.shell-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.shell-busy-note {
+  margin-right: auto;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.shell-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

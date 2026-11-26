@@ -1,0 +1,20 @@
+.task-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  min-height: 48px;
+}
+
+.task-preview-note {
+  margin-left: var(--space-2);
+}
+
+.task-preview-warning {
+  color: var(--danger);
+  font-weight: 600;
+}

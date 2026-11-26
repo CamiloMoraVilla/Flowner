@@ -1,0 +1,122 @@
+/* Segunda columna de la carcasa (.shell-body): empuja la vista. su ancho es --task-panel-width
+   (340 px; 420 px desde 1440 px de ancho), definido en shell/AppShell.css. */
+.task-panel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  z-index: 2;
+  width: var(--task-panel-width);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-4) var(--space-5) var(--space-5);
+  background: var(--surface-raised);
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 1440px) {
+  .task-panel {
+    padding: var(--space-5);
+  }
+}
+
+.task-panel:focus {
+  outline: none;
+}
+
+.task-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.task-panel-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.task-panel-heading h2 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.task-panel-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.task-panel-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.task-panel-details > div:nth-last-child(-n + 2) {
+  grid-column: 1 / -1;
+}
+
+.task-panel-details dt {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.task-panel-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-panel h3 {
+  margin-bottom: var(--space-1);
+}
+
+.task-panel-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task-panel-pauses {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.task-panel-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.task-panel-pause {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.task-panel-pause-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.task-panel-pause + .task-panel-pause {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.task-panel-previous {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}

@@ -1,0 +1,35 @@
+.gantt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.gantt-toolbar-nav {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.gantt-toolbar-range {
+  flex: 1;
+  min-width: 12ch;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gantt-toolbar-weeks {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gantt-toolbar-weeks label {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.gantt-toolbar-weeks .select {
+  width: auto;
+}

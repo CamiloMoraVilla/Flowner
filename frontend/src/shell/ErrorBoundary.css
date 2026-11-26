@@ -1,0 +1,16 @@
+.shell-crash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: var(--space-5);
+}
+
+.shell-crash-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: min(440px, 100%);
+  padding: var(--space-6);
+}

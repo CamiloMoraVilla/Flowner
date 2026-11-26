@@ -1,0 +1,151 @@
+/* Tokens de diseño de Flowner. Todo color de la interfaz sale de aquí: nada de colores sueltos en
+   los componentes. Hay dos temas (oscuro por omisión, claro con data-theme="light" en <html>; no
+   sigue al sistema). `styles/tokens.test.ts` lee este archivo y exige contraste AA (4.5:1 en texto,
+   3:1 en bordes de controles y marcas gráficas) en los dos temas: al cambiar un color, esa prueba
+   dice si sigue cumpliendo. Los colores van en hexadecimal (la prueba no entiende otros formatos)
+   y cada tema solo puede referirse a variables de su propio bloque.
+
+   Uso: --accent es el relleno de botones y marcas (texto blanco encima); --accent-text es el
+   azul para escribir texto de acento (enlaces, números) sobre las superficies. */
+
+/* Forma, ritmo y tipografía: iguales en los dos temas */
+:root {
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --sidebar-width: 248px;
+  --sidebar-width-collapsed: 76px;
+  --topbar-height: 72px;
+
+  --font: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-size: 14px;
+  --font-size-sm: 13px;
+}
+
+/* Tema oscuro: azul marino profundo (por omisión, también sin atributo) */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Superficies y texto */
+  --bg: #0b1228;
+  --bg-sidebar: #080e20;
+  --surface: #131c3a;
+  --surface-raised: #1b2650;
+  --surface-sunken: #0d1430;
+  --text: #e9edfb;
+  --text-muted: #a0aed2;
+  --border: #27335f;
+  --border-strong: #7284b8; /* borde de campos y botones: 3:1 como mínimo sobre las superficies */
+
+  /* Gantt */
+  --grid: #1a2447; /* sábados, domingos y festivos */
+  --today: #ff7b8f;
+  --pause: #f5b14c; /* aviso de pausa (el tramo de pausa del Gantt usa --status-paused) */
+  --overdue: #ff7b8a; /* contorno de tarea atrasada */
+  --bar-fill-opacity: 0.28;
+
+  /* Acciones y mensajes */
+  --accent: #3b66f2;
+  --accent-contrast: #ffffff;
+  --accent-text: #7ea3ff;
+  --accent-soft: #1d2b61;
+  --accent-2: #ff86b0; /* rosa */
+  --info: #4cc9f0;
+  --warning: #f5b14c;
+  --danger: #ff6b81;
+  --danger-contrast: #2a0710;
+  --success: #3ddc97;
+  --success-soft: #0f3a33;
+  --warning-soft: #3a2e17;
+  --danger-soft: #3e1a2a;
+  --focus: #8bb4ff;
+
+  /* Gráficas: categóricos (clientes, series). Distinguibles entre sí, de la superficie y de los
+     colores de estado: «verde» solo significa Entregada y «amarillo» En desarrollo. */
+  --chart-1: #ff6b9d;
+  --chart-2: #8b7bff;
+  --chart-3: #9be15d;
+  --chart-4: #2dd4bf;
+  --chart-5: #ff7a59;
+  --chart-6: #e879f9;
+  --chart-grid: #26325f;
+  --chart-axis: #a0aed2;
+
+  /* Estado de la tarea (texto sobre superficie y sobre su propio fondo tenue) */
+  --status-scheduled: #7ba3ff; /* azul */
+  --status-in-progress: #f6cf3d; /* amarillo */
+  --status-paused: #98a2b4; /* gris azulado neutro */
+  --status-testing: #c39bff;
+  --status-delivered: #3ddc97;
+  --status-cancelled: #e29db4; /* rosa apagado: siempre con su texto «Cancelada» */
+
+  --shadow: 0 18px 44px rgb(2 5 18 / 0.6);
+  --shadow-card: 0 10px 28px rgb(2 5 18 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  /* Brillo interior de las tarjetas de vidrio (dashboard y aviso «Tareas por vencer») */
+  --shadow-glass-inset: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 0 18px rgb(255 255 255 / 0.05);
+}
+
+/* Tema claro: mismo reparto de papeles sobre fondos claros */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #edf0f8;
+  --bg-sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f2f4fb;
+  --text: #101936;
+  --text-muted: #4a5780;
+  --border: #d5dbee;
+  --border-strong: #7080ab;
+
+  --grid: #e6eaf5;
+  --today: #d1242f;
+  --pause: #a45a00;
+  --overdue: #c0262d;
+  --bar-fill-opacity: 0.16;
+
+  --accent: #2748d8;
+  --accent-contrast: #ffffff;
+  --accent-text: #2748d8;
+  --accent-soft: #e3e9ff;
+  --accent-2: #b0124f;
+  --info: #07628f;
+  --warning: #8a5200;
+  --danger: #c0262d;
+  --danger-contrast: #ffffff;
+  --success: #0f6e42;
+  --success-soft: #dcf3e7;
+  --warning-soft: #fbeccf;
+  --danger-soft: #fbe0e1;
+  --focus: #1d4ed8;
+
+  --chart-1: #c2185b;
+  --chart-2: #4338ca;
+  --chart-3: #4f7a00;
+  --chart-4: #0b7f73;
+  --chart-5: #c2410c;
+  --chart-6: #a21caf;
+  --chart-grid: #dde2f1;
+  --chart-axis: #4a5780;
+
+  --status-scheduled: #1f58d6;
+  --status-in-progress: #7a5c00; /* ocre oscuro: el amarillo puro no da contraste sobre blanco */
+  --status-paused: #5f6573;
+  --status-testing: #7132c9;
+  --status-delivered: #0c6a3f;
+  --status-cancelled: #9b3d5f;
+
+  --shadow: 0 18px 44px rgb(16 25 54 / 0.18);
+  --shadow-card: 0 6px 22px rgb(16 25 54 / 0.08), 0 1px 2px rgb(16 25 54 / 0.06);
+  --shadow-glass-inset: inset 0 1px 0 rgb(255 255 255 / 0.85), inset 0 0 18px rgb(255 255 255 / 0.35);
+}

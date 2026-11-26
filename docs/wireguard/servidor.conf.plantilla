@@ -1,0 +1,34 @@
+# Plantilla del túnel WireGuard del SERVIDOR de Flowner (el equipo donde corre la app).
+# Cópiala fuera del repositorio, reemplaza los marcadores <...> y no la guardes con claves reales
+# dentro de la carpeta del proyecto. Subred de la VPN: 10.8.0.0/24 (el servidor es la 10.8.0.1).
+
+[Interface]
+# Clave privada del servidor (se genera en el propio servidor; ver README.md).
+PrivateKey = <CLAVE_PRIVADA_DEL_SERVIDOR>
+Address = 10.8.0.1/24
+# Único puerto UDP que escucha WireGuard. El puerto HTTPS de la app (8443) NO se publica fuera
+# de la VPN: scripts\firewall.ps1 lo deja abierto solo para 10.8.0.0/24.
+ListenPort = 51820
+
+# Un bloque [Peer] por persona del equipo (4 desarrolladores, líder incluido).
+[Peer]
+# Desarrollador 1 (líder)
+PublicKey = <CLAVE_PUBLICA_DEL_CLIENTE_1>
+# Clave compartida opcional (wg genpsk): una distinta por cliente.
+# PresharedKey = <CLAVE_COMPARTIDA_1>
+AllowedIPs = 10.8.0.2/32
+
+[Peer]
+# Desarrollador 2
+PublicKey = <CLAVE_PUBLICA_DEL_CLIENTE_2>
+AllowedIPs = 10.8.0.3/32
+
+[Peer]
+# Desarrollador 3
+PublicKey = <CLAVE_PUBLICA_DEL_CLIENTE_3>
+AllowedIPs = 10.8.0.4/32
+
+[Peer]
+# Desarrollador 4
+PublicKey = <CLAVE_PUBLICA_DEL_CLIENTE_4>
+AllowedIPs = 10.8.0.5/32

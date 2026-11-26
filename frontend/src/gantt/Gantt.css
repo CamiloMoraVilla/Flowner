@@ -1,0 +1,430 @@
+/* Gantt: solo variables de tokens.css. Las clases llevan el prefijo gantt-. */
+
+.gantt-chart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gantt-scroll {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* El contenedor lleva el scroll horizontal; el lienzo mide lo que miden sus dos columnas. */
+.gantt-canvas {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  background: var(--surface);
+}
+
+.gantt-names,
+.gantt-timeline {
+  display: block;
+  flex: none;
+  font-family: var(--font);
+  user-select: none;
+}
+
+/* Columna de nombres fija: se queda a la izquierda mientras la línea de tiempo se desplaza */
+.gantt-names {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+}
+
+.gantt-bg {
+  fill: var(--surface);
+}
+
+/* Sábados, domingos y festivos */
+.gantt-off {
+  fill: var(--grid);
+}
+
+.gantt-line-week {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.gantt-line-month {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.gantt-line-header,
+.gantt-line-label {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.gantt-line-row {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+/* Cabecera */
+.gantt-month {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  fill: var(--text);
+}
+
+.gantt-corner {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+.gantt-weekday {
+  font-size: 12px;
+  fill: var(--text-muted);
+}
+
+.gantt-daynum {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.gantt-day-off .gantt-daynum {
+  fill: var(--text-muted);
+  font-weight: 500;
+}
+
+.gantt-today-dot {
+  fill: var(--today);
+}
+
+.gantt-daynum-today {
+  fill: var(--surface);
+  font-weight: 700;
+}
+
+.gantt-holiday-mark {
+  fill: var(--text-muted);
+}
+
+.gantt-today-line {
+  stroke: var(--today);
+  stroke-width: 1.5;
+}
+
+/* Desarrolladores */
+.gantt-developer-name {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.gantt-developer-role {
+  font-size: 12px;
+  fill: var(--text-muted);
+}
+
+.gantt-empty {
+  font-size: 12px;
+  font-style: italic;
+  fill: var(--text-muted);
+}
+
+/* Barras */
+.gantt-bar {
+  cursor: pointer;
+}
+
+.gantt-bar:focus {
+  outline: none;
+}
+
+.gantt-seg {
+  fill-opacity: var(--bar-fill-opacity);
+  stroke-width: 1.25;
+}
+
+/* El color de la barra solo habla del estado (Programada azul, En desarrollo amarillo, Pausada gris);
+   el tipo (Bot, Migración, Fix) lo dice el glifo. Los colores salen de los tokens --status-*. */
+.gantt-bar-status-scheduled .gantt-seg-work {
+  fill: var(--status-scheduled);
+  stroke: var(--status-scheduled);
+}
+
+.gantt-bar-status-in_progress .gantt-seg-work {
+  fill: var(--status-in-progress);
+  stroke: var(--status-in-progress);
+}
+
+.gantt-bar-status-paused .gantt-seg-work {
+  fill: var(--status-paused);
+  stroke: var(--status-paused);
+}
+
+/* Tramo de pausa: gris y discontinuo (el trazo discontinuo lo pone el SVG), más tenue que el trabajo.
+   No es ámbar para no chocar con el amarillo de «En desarrollo». */
+.gantt-seg-pause {
+  fill: var(--status-paused);
+  stroke: var(--status-paused);
+  fill-opacity: calc(var(--bar-fill-opacity) * 0.5);
+}
+
+/* Atrasada sin tramo atrasado del backend: contorno rojo en el trabajo */
+.gantt-bar-overdue:not(.gantt-bar-has-overdue) .gantt-seg-work {
+  stroke: var(--overdue);
+  stroke-width: 2;
+}
+
+/* Tramo atrasado: rayado + contorno continuo rojo (la pausa es discontinua y gris) */
+.gantt-seg-overdue {
+  fill-opacity: 1;
+  stroke: var(--overdue);
+  stroke-width: 2;
+}
+
+.gantt-hatch-bg {
+  fill: var(--surface);
+}
+
+.gantt-hatch-line {
+  stroke: var(--overdue);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+
+/* Halo: pasar el ratón, foco con teclado y tarea seleccionada */
+.gantt-bar-halo {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.gantt-bar:hover .gantt-bar-halo {
+  stroke: var(--border-strong);
+}
+
+.gantt-bar-selected .gantt-bar-halo {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.gantt-bar:focus-visible .gantt-bar-halo {
+  stroke: var(--focus);
+  stroke-width: 2.5;
+}
+
+/* Todo texto sobre una barra es --text con halo de --surface: se lee sobre cualquier relleno,
+   rayado o día no hábil. El color nunca lleva el significado (lo dice el texto). */
+.gantt-bar-text,
+.gantt-bar-segment-label,
+.gantt-bar-outside {
+  font-size: 12px;
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Glifo de tipo: trazo de --text con halo de --surface, como el texto de la barra */
+.gantt-glyph {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gantt-glyph-line,
+.gantt-glyph-halo {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gantt-glyph-line {
+  stroke: var(--text);
+  stroke-width: 1.4;
+}
+
+.gantt-glyph-halo {
+  stroke: var(--surface);
+  stroke-width: 3.4;
+}
+
+.gantt-glyph-line .gantt-glyph-dot {
+  fill: var(--text);
+  stroke: none;
+}
+
+.gantt-glyph-halo .gantt-glyph-dot {
+  fill: var(--surface);
+}
+
+.gantt-bar-title {
+  font-weight: 600;
+}
+
+.gantt-bar-kind {
+  font-weight: 400;
+}
+
+.gantt-bar-tag,
+.gantt-bar-segment-label {
+  font-weight: 700;
+}
+
+/* Tooltip */
+.gantt-tooltip {
+  position: absolute;
+  z-index: 20;
+  padding: var(--space-3);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  pointer-events: none;
+}
+
+.gantt-tooltip-title {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size);
+  line-height: 1.3;
+}
+
+.gantt-tooltip-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.gantt-tooltip-list dt {
+  color: var(--text-muted);
+}
+
+.gantt-tooltip-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.gantt-tooltip-pauses {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gantt-tooltip-overdue {
+  margin-top: var(--space-2);
+  color: var(--overdue);
+  font-weight: 700;
+}
+
+/* Leyenda: grupos Estado, Tipo y Calendario */
+.gantt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.gantt-legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.gantt-legend-title {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.gantt-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gantt-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* En la leyenda el glifo va sin halo, con el trazo de texto */
+.gantt-legend .gantt-glyph {
+  flex: none;
+}
+
+.gantt-swatch {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 12px;
+  border: 1.25px solid var(--swatch, var(--border-strong));
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.gantt-swatch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--swatch, var(--grid));
+  opacity: var(--bar-fill-opacity);
+}
+
+.gantt-swatch-scheduled {
+  --swatch: var(--status-scheduled);
+}
+
+.gantt-swatch-in-progress {
+  --swatch: var(--status-in-progress);
+}
+
+.gantt-swatch-paused {
+  --swatch: var(--status-paused);
+}
+
+.gantt-swatch-pause {
+  --swatch: var(--status-paused);
+  border-style: dashed;
+}
+
+.gantt-swatch-pause::before {
+  opacity: calc(var(--bar-fill-opacity) * 0.5);
+}
+
+.gantt-swatch-overdue {
+  --swatch: var(--overdue);
+  border-width: 2px;
+}
+
+.gantt-swatch-overdue::before {
+  background: repeating-linear-gradient(135deg, var(--overdue) 0 2px, transparent 2px 5px);
+  opacity: 0.6;
+}
+
+.gantt-swatch-off {
+  border-color: var(--border);
+}
+
+.gantt-swatch-off::before {
+  opacity: 1;
+}

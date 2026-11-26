@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+pydantic-settings
+holidays
+argon2-cffi
+email-validator
+psycopg[binary]
+tzdata
+cryptography

@@ -1,0 +1,52 @@
+.shell-user-menu {
+  position: relative;
+}
+
+/* El avatar es el botón: círculo con las iniciales y un anillo de acento al enfocar */
+.shell-user-button {
+  display: inline-flex;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.shell-user-button:hover,
+.shell-user-button[aria-expanded='true'] {
+  border-color: var(--accent-text);
+}
+
+.shell-menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 30;
+  min-width: 220px;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--surface-raised);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.shell-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.shell-menu-item:hover,
+.shell-menu-item:focus-visible {
+  background: var(--accent-soft);
+}

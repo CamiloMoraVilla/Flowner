@@ -1,0 +1,43 @@
+.status-change-form {
+  min-width: min(480px, 100%);
+}
+
+.status-change-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.status-change-options legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.status-change-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  align-items: start;
+}
+
+.status-change-option input {
+  margin-top: 4px;
+}
+
+.status-change-option .hint {
+  grid-column: 2;
+}
+
+.status-change-form [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.status-change-counter {
+  align-self: flex-end;
+}

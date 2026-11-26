@@ -1,0 +1,460 @@
+/* Base común: reinicio, controles, tarjetas, insignias, tablas y utilidades. Los estilos propios de
+   cada pantalla viven junto a su componente y solo usan los tokens de tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--font-size);
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  font-size: 17px;
+}
+
+h3 {
+  font-size: 14px;
+}
+
+p {
+  margin: 0;
+}
+
+/* Foco siempre visible, también con teclado dentro del SVG */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    filter 120ms ease;
+}
+
+.btn:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--accent-soft);
+  border-color: var(--accent-text);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Botón principal: píldora azul eléctrico con un leve resplandor */
+.btn-primary {
+  min-height: 40px;
+  padding: 0 var(--space-5);
+  background: var(--accent);
+  border-color: var(--accent);
+  border-radius: var(--radius-pill);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--accent);
+  border-color: var(--accent);
+  filter: brightness(1.12);
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--danger-contrast);
+  font-weight: 600;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  filter: brightness(1.1);
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--accent-soft);
+}
+
+/* ---------- Campos ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field > label,
+.field > .label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.input,
+.select,
+.textarea {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text);
+  width: 100%;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.input:hover:not(:disabled),
+.select:hover:not(:disabled),
+.textarea:hover:not(:disabled) {
+  border-color: var(--accent-text);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.textarea {
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3);
+  resize: vertical;
+}
+
+.hint {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* Mensajes: el texto siempre acompaña al color, nunca solo el color */
+.error-text {
+  color: var(--danger);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* ---------- Insignias y fichas ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.badge-overdue {
+  color: var(--overdue);
+}
+
+.badge--scheduled {
+  color: var(--status-scheduled);
+}
+
+.badge--in-progress {
+  color: var(--status-in-progress);
+}
+
+.badge--paused {
+  color: var(--status-paused);
+}
+
+.badge--testing {
+  color: var(--status-testing);
+}
+
+.badge--delivered {
+  color: var(--status-delivered);
+}
+
+.badge--cancelled {
+  color: var(--status-cancelled);
+}
+
+.badge--fix {
+  color: var(--text-muted);
+}
+
+.badge--migration {
+  color: var(--accent-2);
+}
+
+/* Ficha pequeña (filtros, etiquetas). Con aria-pressed o .chip--active queda marcada. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+}
+
+button.chip,
+a.chip {
+  cursor: pointer;
+}
+
+button.chip:hover,
+a.chip:hover {
+  border-color: var(--accent-text);
+}
+
+.chip[aria-pressed='true'],
+.chip--active {
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+/* ---------- Tarjetas ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* Título de tarjeta: rótulo corto en mayúsculas, como «SUMMARY» en la referencia */
+.card-title {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Tabla de datos ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.table thead th:first-child {
+  border-top-left-radius: calc(var(--radius-lg) - 1px);
+}
+
+.table thead th:last-child {
+  border-top-right-radius: calc(var(--radius-lg) - 1px);
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table tbody tr:last-child > :first-child {
+  border-bottom-left-radius: calc(var(--radius-lg) - 1px);
+}
+
+.table tbody tr:last-child > :last-child {
+  border-bottom-right-radius: calc(var(--radius-lg) - 1px);
+}
+
+.table caption {
+  caption-side: top;
+}
+
+/* Fila seleccionable: con tabindex (clic o Enter/Espacio) y marcada con aria-selected o .is-selected */
+.table tbody tr[tabindex] {
+  cursor: pointer;
+}
+
+.table tbody tr:hover > *,
+.table tbody tr[tabindex]:focus-visible > * {
+  background: var(--surface-sunken);
+}
+
+.table tbody tr[aria-selected='true'] > *,
+.table tbody tr.is-selected > * {
+  background: var(--accent-soft);
+}
+
+.table tbody tr[aria-selected='true'] > :first-child,
+.table tbody tr.is-selected > :first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.table tbody tr[tabindex]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- Estado vacío ---------- */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- Utilidades ---------- */
+
+.visually-hidden,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Capa de diálogos y paneles */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(3 6 20 / 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+}
+
+.dialog {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: var(--space-5);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* Solo escritorio: por debajo de 1024 px se muestra un aviso en lugar de la aplicación */
+.desktop-only-notice {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .desktop-only-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    padding: var(--space-5);
+    text-align: center;
+  }
+
+  .app-shell {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

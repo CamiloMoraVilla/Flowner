@@ -1,0 +1,53 @@
+.clients-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 760px;
+}
+
+.clients-new {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.clients-new-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.clients-new-field {
+  flex: 1;
+}
+
+.clients-load-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.clients-name {
+  font-weight: 600;
+}
+
+.clients-active {
+  color: var(--success);
+}
+
+.clients-inactive {
+  color: var(--text-muted);
+}
+
+.clients-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.clients-rename {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
